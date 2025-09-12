@@ -524,11 +524,14 @@ console.log(`This house at ${listing1.address} is owned by ${listing1.currentOwn
 //WRITE YOUR CODE BELOW
 
 
+const realtorFees = (listing) => {
 
+  const price =  listing.price.replace("$","").replace(",","");    // in this step I used price as string and to get corrct result we can convert these string to number and after that we can easily compare them
+  return price <= 450000 ? price * 0.025 : price * 0.02;
+};
 
-
-
-
+console.log(realtorFees(listings[2]));
+console.log(realtorFees(listings[6]));
 
 
 
@@ -538,9 +541,8 @@ console.log(`This house at ${listing1.address} is owned by ${listing1.currentOwn
 //WRITE YOUR CODE BELOW
 
 
-const listingAscendingly = listings.slice()
-.sort((a, b) => 
-a.price - b.price);
+const listingAscendingly = listings.slice().sort((a, b) => 
+a.price.replace("$","").replace(",","") - b.price.replace("$","").replace(",",""));
 
 
 console.log(listingAscendingly);
@@ -551,9 +553,11 @@ console.log(listingAscendingly);
  */
 //WRITE YOUR CODE BELOW
 
-const newBuiltListings = listings.filter((listing) => 
+
+
+const newBuiltListings = listings.filter( (listing) =>
   
   listing.propertySummary.builtIn >= "1990"
 
-
 );
+console.log(newBuiltListings); 
