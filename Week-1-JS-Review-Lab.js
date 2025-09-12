@@ -526,7 +526,7 @@ console.log(`This house at ${listing1.address} is owned by ${listing1.currentOwn
 
 const realtorFees = (listing) => {
 
-  const price =  listing.price.replace("$","").replace(",","");    // in this step I used price as string and to get corrct result we can convert these string to number and after that we can easily compare them
+  const price =  listing.price.replace("$","").replace(",","");   
   return price <= 450000 ? price * 0.025 : price * 0.02;
 };
 
